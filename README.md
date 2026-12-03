@@ -1,53 +1,59 @@
-# NeuropathicPain_Model
+# Spinal neuron modelling and neuropathic pain
 
-Computational modelling project for spinal dorsal horn pain circuitry.
+**Computational neuroscience · NEURON · Python · Biophysical modelling**
 
-## Current completed module
+[Research portfolio](PORTFOLIO.md) | [Model documentation](L796/README.md) | [Validation report](L796/reports/L796_final_v2_completion_report.md) | [Related machine-learning project](https://github.com/nikitameena305/breast-cancer-morphology-ml)
 
-### L796 ALT-PN model
+## Research question
 
-This folder contains a NEURON model of the rat lamina I anterolateral-tract projection neuron L796.
+How can a morphology-based model of a spinal projection neuron help investigate neuronal excitability and synaptic integration in the context of neuropathic pain?
 
-Main components:
+This is an ongoing computational neuroscience project. The current documented module focuses on L796, a rat lamina I anterolateral-tract projection neuron. The broader circuit model is still under development.
 
-- morphology import and validation
-- passive membrane fitting
-- active voltage-gated conductance fitting
-- somatic/proximal-dendritic B_Na correction
-- ligand-gated receptor testing
-- normal vs neuropathic synaptic manipulation
-- evidence-driven channel-complement audit
+## Model overview
 
-## Current validation status
+The workflow includes morphology inspection, passive membrane fitting, active conductance tuning, somatic and proximal-dendritic sodium conductance correction, ligand-gated receptor testing, and normal versus neuropathic synaptic manipulation.
 
-The final L796 model passes:
+![Action potential comparison across model versions](L796/figures/final_model_v2/L796_final_v2_before_after_AP_overlay.png)
 
-- RMP
-- input resistance
-- rheobase
-- AP overshoot
-- AP amplitude
-- no spontaneous firing at 0 pA
+*Model development: comparison of action potential waveforms across tuning stages. See the [v2 report](L796/reports/L796_final_v2_completion_report.md) for methods and interpretation.*
 
-Documented limitation:
+## Selected validation results
 
-- AP half-width remains broad: 1.450 ms vs 0.87-1.14 ms target.
+Reported v2 results from the repository's [validation report](L796/reports/L796_final_v2_completion_report.md):
 
-## Important interpretation
+| Electrophysiological feature | Model | Literature-based acceptance range | Result |
+| --- | ---: | ---: | --- |
+| Resting membrane potential | −72.43 mV | −76 to −70 mV | Pass |
+| Input resistance | 0.890 GΩ | 0.6–1.0 GΩ | Pass |
+| Rheobase | 40 pA | 20–60 pA | Pass |
+| Action potential overshoot | 27.96 mV | 5–30 mV | Pass |
+| Action potential amplitude | 70.26 mV | 70–78 mV | Pass |
+| Action potential half-width | 1.450 ms | 0.87–1.14 ms | Outside range |
 
-This model is suitable for excitability and synaptic-integration studies. It is not yet fully validated for precise AP waveform kinetics.
+No spontaneous firing at 0 pA was reported in the existing model summary. The model remains feature-tuned rather than an exact biological reconstruction. Its action potential width is approximate; it should not be treated as fully validated for precise waveform kinetics.
 
-## Main folders
+## Where to start
 
-- `L796/morphology/` — SWC/HOC morphology files
-- `L796/mechanisms/mods/` — MOD mechanism source files
-- `L796/scripts/` — NEURON/Python simulation scripts
-- `L796/parameters/` — fitted parameter JSON files
-- `L796/results/` — validation CSV/JSON outputs
-- `L796/figures/` and `L796/plots/` — generated plots
-- `L796/reports/` — final reports
-- `L796/literature_targets/` — literature-based validation targets
+| Resource | Purpose |
+| --- | --- |
+| [L796 model](L796/) | Main documented single-cell module |
+| [Master report](L796/reports/L796_MASTER_REPORT.md) | Detailed project overview |
+| [V2 completion report](L796/reports/L796_final_v2_completion_report.md) | Tuning, validation and remaining limitations |
+| [Scripts](L796/scripts/) | Python/NEURON simulation and analysis |
+| [Morphology](L796/morphology/) | SWC/HOC morphology |
+| [Mechanisms](L796/mechanisms/mods/) | MOD mechanism source files |
+| [Parameters](L796/parameters/) | Fitted parameter sets |
+| [Results](L796/results/) and [figures](L796/figures/) | Numerical and visual outputs |
+| [Literature targets](L796/literature_targets/) | Literature-based validation targets |
+| [Environment](L796/environment.yml), [requirements](L796/requirements.txt), [validation script](L796/run_validation.sh) | Existing setup and validation resources |
 
-## Next step
+The remaining top-level directories preserve earlier modelling work, notes, results and project materials. Start with L796 for the current documented module.
 
-Build and validate a separate excitatory interneuron model, then connect it to L796 through AMPA/NMDA and Substance P/NK1 signalling.
+## Next steps
+
+Build and validate a separate excitatory interneuron model and connect it to L796 through AMPA/NMDA and Substance P/NK1 signalling. Further validation of waveform kinetics remains necessary.
+
+## Research context
+
+Academic research project in computational neuroscience. This documentation summarizes the repository's existing results; it does not imply independent experimental or clinical validation.
